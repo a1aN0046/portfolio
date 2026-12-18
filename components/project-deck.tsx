@@ -11,6 +11,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import { PhotoGallery } from "./photo-gallery";
 import { useLanguage } from "./language-provider";
 import { copy } from "@/data/portfolio";
 import slides from "@/data/elemental-quest.json";
@@ -169,6 +170,10 @@ export function ProjectDeck() {
             <span>Embedded C</span>
             <span>Motion Recognition</span>
           </div>
+          <PhotoGallery
+            variant="hardware"
+            photos={[{ src: "/projects/elemental-quest/stm32.jpg", caption: t.stm32 }]}
+          />
           <div className="project-links">
             <button className="inline-link" onClick={show}>
               <Presentation size={18} />

@@ -16,8 +16,7 @@ import {
   BriefcaseBusiness,
 } from "lucide-react";
 import Link from "next/link";
-import { useRef } from "react";
-import { Expand, X } from "lucide-react";
+import { PhotoGallery } from "./photo-gallery";
 import { useLanguage } from "./language-provider";
 import { translations } from "@/data/translations";
 import { experiences } from "@/data/experiences";
@@ -42,37 +41,6 @@ function Socials() {
         <Mail />
       </a>
     </div>
-  );
-}
-
-function TeamPhoto({ src, caption }: { src: string; caption: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const { language } = useLanguage();
-  return (
-    <>
-      <button className="team-photo" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        <img src={src} alt={caption} loading="lazy" />
-        <span>
-          <Expand size={16} />
-        </span>
-      </button>
-      <dialog
-        ref={dialog}
-        className="team-viewer"
-        aria-label={caption}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) dialog.current?.close();
-        }}
-      >
-        <div className="viewer-head">
-          <strong>{caption}</strong>
-          <button onClick={() => dialog.current?.close()} aria-label={copy(language).close}>
-            <X />
-          </button>
-        </div>
-        <img src={src} alt={caption} loading="lazy" />
-      </dialog>
-    </>
   );
 }
 
@@ -190,6 +158,17 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
                 <span>UART</span>
                 <span>J-Link</span>
               </div>
+              <div className="lab-gallery">
+                <PhotoGallery
+                  variant="lab"
+                  photos={[
+                    { src: "/research/i2bl/sensor-test.jpg", caption: t.sensorTest },
+                    { src: "/research/i2bl/bench.jpg", caption: t.labBench },
+                    { src: "/research/i2bl/sensor-pcb.jpg", caption: t.sensorPcb },
+                    { src: "/research/i2bl/microscope.jpg", caption: t.microscope },
+                  ]}
+                />
+              </div>
               <details>
                 <summary className="inline-link">
                   <BookOpen size={17} />
@@ -254,7 +233,10 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
                 <time>Fall 2026 – {t.now}</time>
               </div>
               <p>{t.racingBody}</p>
-              <TeamPhoto src="/teams/bruin-32.webp" caption={t.racingPhoto} />
+              <PhotoGallery
+                variant="team"
+                photos={[{ src: "/teams/bruin-32.webp", caption: t.racingPhoto }]}
+              />
             </article>
             <article>
               <div className="team-heading">
@@ -272,7 +254,10 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
                 <time>2024 – 2026</time>
               </div>
               <p>{t.robotBody}</p>
-              <TeamPhoto src="/teams/ftc-santa-clara.png" caption={t.ftcPhoto} />
+              <PhotoGallery
+                variant="team"
+                photos={[{ src: "/teams/ftc-santa-clara.png", caption: t.ftcPhoto }]}
+              />
             </article>
           </div>
         </section>

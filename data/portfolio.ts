@@ -33,6 +33,33 @@ export function copy(lang: Language) {
     prev: t("Previous slide", "上一页", "Anterior", "前へ"),
     next: t("Next slide", "下一页", "Siguiente", "次へ"),
     close: t("Close", "关闭", "Cerrar", "閉じる"),
+    previousPhoto: t("Previous photo", "上一张照片", "Foto anterior", "前の写真"),
+    nextPhoto: t("Next photo", "下一张照片", "Foto siguiente", "次の写真"),
+    stm32: t("STM32 development board", "STM32 开发板", "Placa de desarrollo STM32", "STM32 開発ボード"),
+    sensorTest: t(
+      "Sensor board with test leads attached",
+      "连接测试线的传感器板",
+      "Placa del sensor con cables de prueba",
+      "テストリードを接続したセンサー基板",
+    ),
+    labBench: t(
+      "Test bench with microscope, power profiler and debugger",
+      "测试台上的显微镜、功耗分析仪和调试器",
+      "Banco con microscopio, analizador de consumo y depurador",
+      "顕微鏡、消費電力測定器、デバッガーを備えた実験台",
+    ),
+    sensorPcb: t(
+      "Assembled nRF52832 sensor board",
+      "完成组装的 nRF52832 传感器板",
+      "Placa del sensor nRF52832 ensamblada",
+      "実装済みの nRF52832 センサー基板",
+    ),
+    microscope: t(
+      "PCB inspection under the microscope",
+      "显微镜下的 PCB 检查",
+      "Inspección de la PCB con microscopio",
+      "顕微鏡での基板検査",
+    ),
     quest: t(
       "I turned six hand gestures into controls for an adventure game. An STM32 classifies accelerometer readings on the device, letting players take on six trials without a keyboard.",
       "我把六种手势变成了冒险游戏的操作指令。STM32 在本地对加速度计数据进行分类，玩家无需键盘就能挑战六道关卡。",
