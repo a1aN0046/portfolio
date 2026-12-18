@@ -37,7 +37,7 @@ export function ExperienceDetail({ experience: job }: { experience: Experience }
           <p>{t.vendorIntro}</p>
           <p>{job.overview[lang]}</p>
           {job.photos && job.photos.length > 0 && (
-            <div className="experience-gallery">
+            <div className="experience-gallery" data-client={job.slug}>
               <PhotoGallery
                 variant="experience"
                 photos={job.photos.map((photo) => ({ ...photo, caption: photo.caption[lang] }))}

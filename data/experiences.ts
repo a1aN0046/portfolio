@@ -26,6 +26,17 @@ export const experiences: Experience[] = [
   {
     slug: "juul-labs",
     company: "JUUL Labs, Inc.",
+    photos: [
+      {
+        src: "/images/experience/juul/dispensing-station.jpg",
+        caption: {
+          en: "Dispensing station with a camera and positioning guides",
+          zh: "配有相机和定位导轨的点胶工位",
+          es: "Estación de dosificación con cámara y guías de posicionamiento",
+          ja: "カメラと位置決めガイドを備えた塗布装置"
+        }
+      }
+    ],
     engagementType: "vendor",
     role: vendorRole,
     location: {
@@ -97,6 +108,35 @@ export const experiences: Experience[] = [
   {
     slug: "meta",
     company: "Meta",
+    photos: [
+      {
+        src: "/images/experience/meta/control-cabinet.webp",
+        caption: {
+          en: "Wiring and terminal blocks inside the control cabinet",
+          zh: "控制柜内的接线与端子排",
+          es: "Cableado y bornes del armario de control",
+          ja: "制御盤内の配線と端子台"
+        }
+      },
+      {
+        src: "/images/experience/meta/pneumatic-fixture.jpg",
+        caption: {
+          en: "Pneumatic lines on the test fixture",
+          zh: "测试夹具上的气管",
+          es: "Tubos neumáticos del dispositivo de prueba",
+          ja: "試験治具の空圧配管"
+        }
+      },
+      {
+        src: "/images/experience/meta/inclinometer.jpg",
+        caption: {
+          en: "Dual-axis digital inclinometer",
+          zh: "双轴数字倾角仪",
+          es: "Inclinómetro digital de dos ejes",
+          ja: "2軸デジタル傾斜計"
+        }
+      }
+    ],
     engagementType: "vendor",
     role: vendorRole,
     location: {
@@ -146,6 +186,35 @@ export const experiences: Experience[] = [
   {
     slug: "franklinwh",
     company: "FranklinWH Energy Storage Inc.",
+    photos: [
+      {
+        src: "/images/experience/franklinwh/robot-arm.webp",
+        caption: {
+          en: "Industrial robot on the assembly line",
+          zh: "装配线上的工业机器人",
+          es: "Robot industrial en la línea de montaje",
+          ja: "組立ラインの産業用ロボット"
+        }
+      },
+      {
+        src: "/images/experience/franklinwh/battery-cells.webp",
+        caption: {
+          en: "Battery cells at the assembly station",
+          zh: "装配工位上的电芯",
+          es: "Celdas de batería en la estación de montaje",
+          ja: "組立工程に並ぶバッテリーセル"
+        }
+      },
+      {
+        src: "/images/experience/franklinwh/factory-floor.jpg",
+        caption: {
+          en: "On the factory floor beside the production line",
+          zh: "生产线旁的现场合影",
+          es: "Foto junto a la línea de producción",
+          ja: "生産ライン脇での記念写真"
+        }
+      }
+    ],
     engagementType: "vendor",
     role: vendorRole,
     location: {
@@ -189,6 +258,35 @@ export const experiences: Experience[] = [
   {
     slug: "apple",
     company: "Apple",
+    photos: [
+      {
+        src: "/images/experience/apple/test-fixture.jpg",
+        caption: {
+          en: "Multi-position test fixture",
+          zh: "多工位测试夹具",
+          es: "Dispositivo de prueba de varias posiciones",
+          ja: "複数の端子を備えた試験治具"
+        }
+      },
+      {
+        src: "/images/experience/apple/mobile-robot.jpg",
+        caption: {
+          en: "Mobile robot with a mounted fixture",
+          zh: "搭载夹具的移动机器人",
+          es: "Robot móvil con un dispositivo de sujeción",
+          ja: "治具を搭載した移動ロボット"
+        }
+      },
+      {
+        src: "/images/experience/apple/connector-detail.jpg",
+        caption: {
+          en: "Connector alignment on the test fixture",
+          zh: "测试夹具上的连接器排列",
+          es: "Alineación de los conectores en el dispositivo de prueba",
+          ja: "試験治具のコネクター配置"
+        }
+      }
+    ],
     engagementType: "vendor",
     role: vendorRole,
     location: { en: "Mountain View, CA", zh: "Mountain View, CA", es: "Mountain View, CA", ja: "Mountain View, CA" },

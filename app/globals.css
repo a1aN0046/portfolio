@@ -162,16 +162,23 @@ a.mini:hover { background: var(--wash) }
 .team-photo img { object-position: center 75% }
 .lab-gallery { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 21px }
 .lab-photo { aspect-ratio: 4/3 }
-.experience-gallery { display: grid; grid-template-columns: 16fr 18fr 9fr; gap: 12px; margin-top: 24px }
+.experience-gallery { display: grid; grid-template-columns: var(--columns); gap: 12px; margin-top: 24px }
+/* Match the column widths to the photos' aspect ratios for equal-height previews. */
+.experience-gallery[data-client="openai"] { --columns: 16fr 18fr 9fr; --pair: 2fr 1fr; --second: 3/2 }
+.experience-gallery[data-client="meta"] { --columns: 4fr 3fr 3fr; --first: 16/9; --pair: 1fr 1fr }
+.experience-gallery[data-client="franklinwh"] { --columns: 84fr 95fr 133fr; --first: 1080/1286; --pair: 95fr 133fr; --second: 1080/1143 }
+.experience-gallery[data-client="apple"] { --columns: 64fr 27fr 64fr; --pair: 27fr 64fr; --second: 9/16 }
+.experience-gallery[data-client="juul-labs"] { --columns: 1fr; --first: 2/1 }
 .experience-photo { min-width: 0; min-height: 0 }
-.experience-photo:first-child { aspect-ratio: 4/3 }
+.experience-photo:first-child { aspect-ratio: var(--first, 4/3) }
 .experience-photo img { position: absolute; inset: 0 }
 .photo-thumb img.frame-top { object-position: center top }
 .photo-viewer img.frame-top { width: min(96vw, 1280px, calc((96dvh - 136px) * 1.5)); aspect-ratio: 3/2; object-fit: cover; object-position: center top }
 @media (max-width: 580px) {
-  .experience-gallery { grid-template-columns: 2fr 1fr; gap: 8px }
+  .experience-gallery { grid-template-columns: var(--pair, 1fr); gap: 8px }
+  .experience-gallery[data-client="juul-labs"] { --first: 4/3 }
   .experience-photo:first-child { grid-column: 1/-1 }
-  .experience-photo:nth-child(2) { aspect-ratio: 3/2 }
+  .experience-photo:nth-child(2) { aspect-ratio: var(--second, 4/3) }
 }
 .hardware-photo { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 100%; margin-top: 18px; padding-right: 12px; text-align: left }
 .hardware-photo img { width: 94px; height: 68px; object-position: center 85% }
