@@ -43,7 +43,7 @@ svg { flex-shrink: 0 }
 .lucide { stroke-width: 1.8 }
 .wrap { width: min(1152px, 86%); margin: auto }
 .mast { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb,var(--paper) 92%,transparent); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line) }
-.bar,.brand,nav,.tools,.picker,.btn,.place,.actions,.socials,.row,.byline,.inline-link,.project-meta,.project-meta span,.course,.tags,.copyright,.overline,.address,.viewer-head,.viewer-foot { display: flex; align-items: center }
+.bar,.brand,nav,.tools,.picker,.btn,.place,.actions,.socials,.row,.byline,.inline-link,.project-meta,.project-meta span,.course,.tags,.copyright,.overline,.address,.viewer-head { display: flex; align-items: center }
 .bar { height: calc(var(--bar) - 1px); justify-content: space-between }
 .brand { gap: 10px; font-size: 20px; font-weight: 720; letter-spacing: -.055em }
 .brand svg { width: 38px }
@@ -102,36 +102,36 @@ time { font-size: 14px; color: var(--dim); font-weight: 460; white-space: nowrap
 .tags span { font-size: 12px; line-height: 1.6; background: var(--wash); border: 1px solid var(--line); color: var(--sub); border-radius: 6px; padding: 3px 9px; font-weight: 500 }
 .inline-link { width: fit-content; gap: 8px; color: var(--blue); font-size: 15px; font-weight: 585; margin-top: 22px }
 .inline-link:hover { text-decoration: underline; text-underline-offset: 4px }
-.slide { width: 100%; min-width: 0; border-radius: 11px; overflow: hidden; position: relative; min-height: 290px; background: #0a1b36; color: white; touch-action: pan-y pinch-zoom }
-.slide-body,.slide-body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.slide-body { overflow-y: auto; animation: fade .32s ease-out }
-.credit,.expand,.deck-actions { position: absolute; font-size: 11px; background: #071123a8; color:white; backdrop-filter: blur(8px); border-radius: 7px }
-.credit { bottom: 15px; left: 15px; padding: 3px 8px }
-.expand { right: 14px; top: 14px; display: grid; place-items: center; width: 35px; height: 35px }
-.deck-actions { display: flex; align-items: center; bottom: 14px; left: 50%; transform: translateX(-50%); border-radius: 22px; padding: 0 4px }
-.deck-actions button { display: grid; place-items: center; width: 33px; height: 36px }
-.dots { display: flex; align-items: center; gap: 1px; padding: 0 4px }
-.dots button { width: auto; padding: 0 4px }
-.dots button::before { content:""; background: #ffffff80; width: 6px; height: 6px; border-radius: 5px }
-.dots button[aria-current]::before { background: white; width: 17px }
-.slide button:hover,.viewer button:hover { color: #accfff }
-.slide-notes { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 4% 8% 11%; background: radial-gradient(#8bbaff18 1px,transparent 1px) 0 0/16px 16px, linear-gradient(140deg,#102c5b,#0b1324) }
-.slide-notes .overline { color: #90beff }
-.slide-notes h4 { font-size: clamp(21px,2vw,30px); margin: 13px 0 8px; letter-spacing: -.045em }
-.slide-notes p { color: #dfebff; font-size: 15px }
+.project-links { display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; margin-top: 22px }
+.project-links .inline-link,.slide-video .inline-link { margin: 0 }
+.deck { min-width: 0; align-self: center; border-radius: 12px; background: var(--wash); overflow: hidden; border: 1px solid var(--line) }
+.slide { width: 100%; position: relative; aspect-ratio: 16/9; background: white; touch-action: pan-y pinch-zoom; overflow: hidden; user-select: none; cursor: grab; container-type: inline-size }
+.slide:focus-visible { outline-offset: -3px }
+.slide:active { cursor: grabbing }
+.slide-body,.slide-body img { position: absolute; inset: 0; width: 100%; height: 100% }
+.slide-body img { pointer-events: none; object-fit: contain }
+.slide-video { position: absolute; background: white; top: 28%; left: 7%; width: 66%; height: 15%; display: flex; align-items: center; padding-left: 1% }
+.slide-video .inline-link { color: #185bea; font-size: 3cqw; gap: .9cqw }
+.slide-video svg { width: 3.2cqw; height: 3.2cqw }
+.deck-actions { display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-top: 1px solid var(--line); color: var(--sub) }
+.deck-actions span { font: 500 13px var(--mono); white-space: nowrap; text-align: center; min-width: 55px }
+.deck-actions button,.viewer-head button { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 7px }
+.deck-actions button:hover { background: var(--ice) }
+.deck-actions input { flex: 1; margin: 0 9px; min-width: 32px; height: 28px; cursor: pointer; accent-color: var(--blue) }
 body:has(dialog[open]) { overflow: hidden }
-dialog { width: min(94vw, 125vh, 1100px); border-radius: 18px; background: #0c1424; color: white; margin: auto; max-height: 95dvh }
+dialog { width: min(96vw, calc((96dvh - 108px) * 16 / 9), 1520px); max-width: 100%; max-height: 100dvh; margin: auto; border-radius: 14px; background: var(--paper); color: var(--ink) }
 dialog::backdrop { background: #040811cd; backdrop-filter: blur(7px) }
-.viewer-head,.viewer-foot { padding: 12px 20px; gap: 14px; justify-content: space-between; font-size: 14px }
-.viewer-head strong { flex: 1 }
-.viewer-head span { white-space: nowrap }
-.viewer button { display: grid; place-items: center; width: 36px; height: 36px }
-.enlarged { aspect-ratio: 16/9; min-height: 0; border-radius: 0 }
-.enlarged .deck-actions { display: none }
-.enlarged .slide-notes { padding: 9% }
-.enlarged h4 { font-size: clamp(24px,4vw,54px) }
-.enlarged p { font-size: clamp(16px,2vw,24px) }
-
+.viewer-head { padding: 6px 12px 6px 18px; gap: 10px; justify-content: space-between; font-size: 14px }
+.viewer-head button { flex-shrink: 0 }
+.viewer .deck { border: none; border-radius: 0 }
+.viewer .deck-actions { padding: 6px 14px }
+@media (max-width: 480px) {
+  .project-links { gap: 10px 15px }
+  .project-links .inline-link { font-size: 14px; gap: 5px }
+  .deck-actions,.viewer .deck-actions { gap: 0; padding: 2px }
+  .deck-actions input { margin: 0 5px }
+  .viewer-head { font-size: 13px; padding: 3px 7px 3px 12px }
+}
 .mini-grid,.background { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
 .mini-grid { margin-top: 20px }
 .mini,.entry { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 22px }
@@ -169,7 +169,6 @@ footer h2 { margin-bottom: 14px }
 .detail h1 { font-size: clamp(35px,4vw,55px); line-height: 1.12; font-weight: 640; letter-spacing: -.055em; margin: 14px 0 }
 .detail section { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 28px }
 .detail h2 { font-size: 25px; margin-bottom: 20px }
-@keyframes fade { from {opacity: .4} to {opacity: 1} }
 @keyframes rise { from { opacity: .1; transform: translateY(24px) } to { opacity: 1; transform: none } }
 @keyframes float { to { translate: 0 40px } }
 @media (prefers-reduced-motion:no-preference) {
@@ -207,12 +206,10 @@ footer h2 { margin-bottom: 14px }
   .diagram svg { font-size: 15px }
   .hero h1 { font-size: 76px }
   .feature { grid-template-columns: minmax(0,1fr); gap: 17px }
-  .slide { aspect-ratio: 16/9; min-height: 0 }
   .feature-copy { padding: 5px 8px 10px }
   .feature h3 { font-size: 27px }
   .feature-copy p { max-width: 66ch }
   .client { grid-template-columns: 35% 1fr auto; gap: 14px }
-  .slide-notes { padding-bottom: 8% }
   .row { align-items: flex-start }
 }
 @media (max-width: 730px) {
@@ -233,22 +230,7 @@ footer h2 { margin-bottom: 14px }
   h2 { font-size: 29px; margin-bottom: 23px }
   .projects > h2 { margin-bottom: 18px }
   .feature { padding: 9px; border-radius: 15px }
-  .slide { min-height: 234px }
-  .slide img { object-position: 52% center }
 
-  .slide-notes { padding: 5% 6% 16% }
-  .slide-notes .overline { font-size: 11px }
-  .slide-notes h4 { font-size: 20px; margin: 7px 0 }
-  .slide-notes p { font-size: 13px; line-height: 1.46 }
-  .enlarged { min-height: min(380px,62dvh) }
-  .enlarged img { object-fit: contain }
-  .enlarged h4 { font-size: 25px }
-  .enlarged p { font-size: 16px }
-  .viewer-head,.viewer-foot { padding: 8px 11px; font-size: 13px; gap: 8px }
-  .viewer button { flex-shrink: 0 }
-  .credit { top: 10px; left: 10px; bottom: auto }
-  .expand { right: 10px; top: 10px }
-  .deck-actions { bottom: 9px }
   .course { display: block }
   .feature h3 { font-size: 25px }
   .mini-grid,.background { grid-template-columns: 1fr; gap: 14px }
@@ -268,8 +250,6 @@ footer h2 { margin-bottom: 14px }
 @media (max-width: 400px) {
   .tools { gap: 6px }
   .actions { gap: 17px }
-  .slide:not(.enlarged) { min-height: 252px }
-  .slide h4 { line-height: 1.2 }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto }

@@ -92,7 +92,7 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
           <div className="identity">
             <div className="place">
               <MapPin size={16} />
-              Los Angeles, CA
+              Danville, CA
             </div>
             <h1>
               Alan Liu<span>.</span>
@@ -203,7 +203,7 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
             </div>
           </article>
         </section>
-        <section id="teams" className="block-section reveal" data-nav>
+        <section id="teams" className="block-section reveal">
           <h2>{t.teamsHeading}</h2>
           <article className="entry">
             <span className="tile">
@@ -247,7 +247,7 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
           </a>
         </section>
         <div className="block-section background reveal">
-          <section id="education">
+          <section id="education" data-nav>
             <h2>{education.heading}</h2>
             <h3>University of California, Los Angeles</h3>
             <p>

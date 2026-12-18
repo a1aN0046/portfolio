@@ -1,100 +1,148 @@
 "use client";
 
-import { useRef, useState, type TouchEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  CirclePlay,
   Expand,
-  Gamepad2,
   Presentation,
   Sparkles,
   X,
-  Cpu,
-  Activity,
 } from "lucide-react";
 import { useLanguage } from "./language-provider";
 import { copy } from "@/data/portfolio";
+import slides from "@/data/elemental-quest.json";
+
+const title = "Elemental Quest: The Six Trials";
+const video = "https://www.youtube.com/watch?v=RIIP1IR5i_g";
+const count = slides.length;
+
+function VideoLink({ label }: { label: string }) {
+  return (
+    <a className="inline-link" href={video} target="_blank" rel="noopener noreferrer">
+      <CirclePlay size={18} /> {label} <ArrowUpRight size={16} />
+    </a>
+  );
+}
 
 export function ProjectDeck() {
   const { language } = useLanguage();
   const t = copy(language);
   const dialog = useRef<HTMLDialogElement>(null);
-  const touch = useRef([0, 0]);
+  const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  const [offset, setOffset] = useState(0);
   const [index, setIndex] = useState(0);
-  const count = t.steps.length + 1;
-  const title = "Elemental Quest: The Six Trials";
-  const [heading, caption] = index === 0 ? [title, t.quest] : t.steps[index - 1];
-  const Icon = [Gamepad2, Activity, Cpu, Gamepad2][index];
 
   function move(delta: number) {
     setIndex((i) => (i + delta + count) % count);
   }
-  function swipe(e: TouchEvent) {
-    const { clientX, clientY } = e.changedTouches[0];
-    const dx = clientX - touch.current[0];
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(clientY - touch.current[1])) move(dx < 0 ? 1 : -1);
+
+  function onKey(e: KeyboardEvent) {
+    if (e.target instanceof HTMLInputElement) return;
+    if (e.key === "ArrowRight") move(1);
+    if (e.key === "ArrowLeft") move(-1);
+    if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      setIndex(e.key === "Home" ? 0 : count - 1);
+    }
   }
+
+  function begin(e: PointerEvent<HTMLDivElement>) {
+    if (!e.isPrimary || e.button !== 0 || (e.target as Element).closest("a")) return;
+    start.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  function drag(e: PointerEvent<HTMLDivElement>) {
+    if (start.current?.id !== e.pointerId) return;
+    const dx = e.clientX - start.current.x;
+    const width = e.currentTarget.clientWidth;
+    setOffset(Math.max(-width, Math.min(dx, width)));
+  }
+
+  function reset() {
+    start.current = null;
+    setOffset(0);
+  }
+
+  function finish(e: PointerEvent<HTMLDivElement>) {
+    if (start.current?.id !== e.pointerId) return;
+    const dx = e.clientX - start.current.x;
+    const dy = e.clientY - start.current.y;
+    if (Math.abs(dx) > Math.max(Math.abs(dy), Math.min(55, e.currentTarget.clientWidth * 0.12))) {
+      move(dx < 0 ? 1 : -1);
+    }
+    reset();
+  }
+
   function show() {
     dialog.current?.showModal();
   }
-  function slide(large: boolean) {
+
+  function carousel(large = false) {
     return (
-      <div
-        className={"slide" + (large ? " enlarged" : "")}
-        onTouchStart={(e) => {
-          touch.current = [e.touches[0].clientX, e.touches[0].clientY];
-        }}
-        onTouchEnd={swipe}
-        onKeyDown={(e) => {
-          if (large) return;
-          if (e.key === "ArrowRight") move(1);
-          if (e.key === "ArrowLeft") move(-1);
-        }}
-      >
-        <div className="slide-body" key={index} aria-live="polite">
-          {index === 0 ? (
-            <>
-              <img src="/quest.webp" alt="Elemental Quest · Concept art" width="1672" height="941" />
-              <span className="credit">{t.artwork}</span>
-            </>
-          ) : (
-            <div className="slide-notes">
-              <div className="overline">
-                <Icon size={21} /> {["", "01 / Input", "02 / STM32", "03 / Gameplay"][index]}
+      <div className="deck" onKeyDown={large ? undefined : onKey} role="group" aria-label={title}>
+        <div
+          className="slide"
+          tabIndex={0}
+          aria-label={t.page + " " + (index + 1) + " / " + count}
+          onPointerDown={begin}
+          onPointerMove={drag}
+          onPointerUp={finish}
+          onPointerCancel={reset}
+          onLostPointerCapture={reset}
+        >
+          {[-1, 0, 1].map((step) => {
+            const i = (index + step + count) % count;
+            return (
+              <div
+                key={i}
+                className="slide-body"
+                aria-hidden={step !== 0}
+                style={{ transform: "translateX(calc(" + step * 100 + "% + " + offset + "px))" }}
+              >
+                <img
+                  draggable={false}
+                  src={"/projects/elemental-quest/slide-" + String(i + 1).padStart(2, "0") + ".webp"}
+                  alt={slides[i]}
+                  lang="en"
+                  width="1920"
+                  height="1080"
+                  fetchPriority={step === 0 ? "auto" : "low"}
+                />
+                {i === 16 && (
+                  <div className="slide-video">{step === 0 && <VideoLink label={t.video} />}</div>
+                )}
               </div>
-              <h4>{heading}</h4>
-              <p>{caption}</p>
-            </div>
+            );
+          })}
+        </div>
+        <div className="deck-actions">
+          <button aria-label={t.prev} onClick={() => move(-1)}>
+            <ChevronLeft size={20} />
+          </button>
+          <span aria-live="polite" aria-atomic="true">
+            {index + 1} / {count}
+          </span>
+          <button aria-label={t.next} onClick={() => move(1)}>
+            <ChevronRight size={20} />
+          </button>
+          <input
+            type="range"
+            min={1}
+            max={count}
+            aria-label={t.page}
+            value={index + 1}
+            onChange={(e) => setIndex(e.currentTarget.valueAsNumber - 1)}
+          />
+          {!large && (
+            <button onClick={show} aria-label={t.slides}>
+              <Expand size={17} />
+            </button>
           )}
         </div>
-        {!large && (
-          <button className="expand" onClick={show} aria-label={t.slides}>
-            <Expand size={17} />
-          </button>
-        )}
-        {!large && (
-          <div className="deck-actions">
-            <button aria-label={t.prev} onClick={() => move(-1)}>
-              <ChevronLeft size={19} />
-            </button>
-            <div className="dots">
-              {Array.from({ length: count }, (_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setIndex(i)}
-                  aria-label={"Slide " + (i + 1)}
-                  aria-current={i === index ? "step" : undefined}
-                />
-              ))}
-            </div>
-            <button aria-label={t.next} onClick={() => move(1)}>
-              <ChevronRight size={19} />
-            </button>
-          </div>
-        )}
       </div>
     );
   }
@@ -102,7 +150,7 @@ export function ProjectDeck() {
   return (
     <>
       <article className="feature">
-        {slide(false)}
+        {carousel()}
         <div className="feature-copy">
           <div className="project-meta">
             <span>
@@ -121,18 +169,18 @@ export function ProjectDeck() {
             <span>Embedded C</span>
             <span>Motion Recognition</span>
           </div>
-          <button className="inline-link" onClick={show}>
-            <Presentation size={18} />
-            {t.slides}
-            <ArrowUpRight size={16} />
-          </button>
+          <div className="project-links">
+            <button className="inline-link" onClick={show}>
+              <Presentation size={18} />
+              {t.slides}
+              <ArrowUpRight size={16} />
+            </button>
+            <VideoLink label={t.video} />
+          </div>
         </div>
       </article>
       <dialog
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") move(1);
-          if (e.key === "ArrowLeft") move(-1);
-        }}
+        onKeyDown={onKey}
         ref={dialog}
         aria-label={title}
         onClick={(e) => {
@@ -142,23 +190,11 @@ export function ProjectDeck() {
         <div className="viewer">
           <div className="viewer-head">
             <strong>{title}</strong>
-            <span>
-              {index + 1} / {count}
-            </span>
             <button aria-label={t.close} onClick={() => dialog.current?.close()}>
               <X />
             </button>
           </div>
-          {slide(true)}
-          <div className="viewer-foot">
-            <button aria-label={t.prev} onClick={() => move(-1)}>
-              <ArrowLeft />
-            </button>
-            <span>{heading}</span>
-            <button aria-label={t.next} onClick={() => move(1)}>
-              <ArrowRight />
-            </button>
-          </div>
+          {carousel(true)}
         </div>
       </dialog>
     </>

@@ -23,7 +23,7 @@ export function Header({ hasResume }: { hasResume: boolean }) {
     projects: nav.projects,
     research: t.research,
     experience: nav.experience,
-    teams: t.teams,
+    education: nav.education,
     contact: nav.contact,
   };
 
@@ -38,12 +38,18 @@ export function Header({ hasResume }: { hasResume: boolean }) {
         path === "/" &&
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
       )
-        current = "contact";
+        current = window.location.hash === "#education" ? "education" : "contact";
       setActive(current);
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("hashchange", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("hashchange", update);
+      window.removeEventListener("resize", update);
+    };
   }, [path]);
 
   return (
@@ -60,7 +66,12 @@ export function Header({ hasResume }: { hasResume: boolean }) {
         <BrandLink />
         <nav id="main-nav" className={open ? "expanded" : ""} aria-label="Main">
           {Object.entries(items).map(([id, label]) => (
-            <Link key={id} href={"/#" + id} aria-current={active === id ? "location" : undefined}>
+            <Link
+              key={id}
+              href={"/#" + id}
+              onClick={() => setActive(id)}
+              aria-current={active === id ? "location" : undefined}
+            >
               {label}
             </Link>
           ))}

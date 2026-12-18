@@ -27,7 +27,7 @@ export const translations = {
     },
     education: {
       heading: "Education",
-      highSchoolDetail: "Graduated June 2026 | GPA: 4.0",
+      highSchoolDetail: "Class of 2026",
       highSchoolMeta: "AP courses include AP Calculus AB, AP Physics 1, AP Macroeconomics, AP English Language & Composition, and AP Literature & Composition"
     },
     projects: {
@@ -64,7 +64,7 @@ export const translations = {
     },
     education: {
       heading: "教育背景",
-      highSchoolDetail: "2026 年 6 月毕业 | GPA：4.0",
+      highSchoolDetail: "2026 届",
       highSchoolMeta: "AP 课程包括 AP 微积分 AB、AP 物理 1、AP 宏观经济学、AP 英语语言与写作及 AP 英语文学与写作"
     },
     projects: {
@@ -101,7 +101,7 @@ export const translations = {
     },
     education: {
       heading: "Educación",
-      highSchoolDetail: "Graduado en junio de 2026 | GPA: 4.0",
+      highSchoolDetail: "Promoción de 2026",
       highSchoolMeta: "Cursos AP: Cálculo AB, Física 1, Macroeconomía, Lengua y Composición Inglesa, y Literatura y Composición Inglesa"
     },
     projects: {
@@ -138,7 +138,7 @@ export const translations = {
     },
     education: {
       heading: "学歴",
-      highSchoolDetail: "2026 年 6 月卒業 | GPA：4.0",
+      highSchoolDetail: "2026 年卒業",
       highSchoolMeta: "AP Calculus AB、AP Physics 1、AP Macroeconomics、AP English Language & Composition、AP Literature & Composition を履修"
     },
     projects: {

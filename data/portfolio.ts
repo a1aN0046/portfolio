@@ -27,7 +27,8 @@ export function copy(lang: Language) {
     view: t("View projects", "查看项目", "Ver proyectos", "プロジェクトを見る"),
     projects: t("Personal Projects", "个人项目", "Proyectos personales", "個人プロジェクト"),
     featured: t("Featured", "精选", "Destacado", "注目"),
-    artwork: t("Concept art", "概念图", "Arte conceptual", "コンセプトアート"),
+    video: t("Video link", "演示视频", "Ver video", "動画を見る"),
+    page: t("Slide", "幻灯片", "Diapositiva", "スライド"),
     slides: t("View slideshow", "查看幻灯片", "Ver presentación", "スライドを見る"),
     prev: t("Previous slide", "上一页", "Anterior", "前へ"),
     next: t("Next slide", "下一页", "Siguiente", "次へ"),
@@ -38,35 +39,6 @@ export function copy(lang: Language) {
       "Convertí seis gestos en controles de un juego de aventura. Un STM32 clasifica los datos del acelerómetro para superar seis pruebas sin teclado.",
       "6 種類のジェスチャーで操作する冒険ゲームを制作。STM32 上で加速度データを分類し、キーボードなしで 6 つの試練に挑めます。",
     ),
-    steps: [
-      [
-        t("Capturing motion", "采集动作", "Capturar movimiento", "動作の取得"),
-        t(
-          "The accelerometer records how the board moves. I used those readings as input to a gesture classifier on the STM32.",
-          "加速度计记录开发板的动作，我把读数作为 STM32 上手势分类器的输入。",
-          "Usé las lecturas de movimiento de la placa como entrada del clasificador de gestos en el STM32.",
-          "基板の加速度を記録し、STM32 のジェスチャー分類器に入力しました。",
-        ),
-      ],
-      [
-        t("Recognizing six gestures", "识别六种手势", "Reconocer seis gestos", "6 種類の動作を識別"),
-        t(
-          "I modified the embedded C firmware to distinguish six gestures and investigated cases where the classifier confused one motion with another.",
-          "我修改了嵌入式 C 固件以区分六种手势，并分析了分类器混淆不同动作的情况。",
-          "Modifiqué el firmware en C para distinguir seis gestos e investigué los errores de clasificación.",
-          "組み込み C のファームウェアを修正し、6 種類の動作を識別。誤認識も調査しました。",
-        ),
-      ],
-      [
-        t("Playing through the trials", "挑战六道关卡", "Superar las pruebas", "試練への挑戦"),
-        t(
-          "I mapped the recognized gestures to game actions. Players can retry a stage and track their score as they progress through all six trials.",
-          "我将识别出的手势映射到游戏操作。玩家可以重试关卡，随时查看六关挑战的累计分数。",
-          "Asigné acciones a los gestos. El jugador puede reintentar cada nivel y seguir su puntuación durante las seis pruebas.",
-          "認識した動作をゲームの操作に割り当て、6 ステージでの再挑戦とスコア記録を実装しました。",
-        ),
-      ],
-    ],
     research: t("Research", "科研", "Investigación", "研究"),
     labRole: t(
       "Undergraduate Research Assistant",
@@ -115,7 +87,6 @@ export function copy(lang: Language) {
       "Trabajé a través de Domorn LLC como técnico externo en proyectos estacionales en instalaciones de clientes en California y Washington.",
       "Domorn LLC を通じ、カリフォルニア州とワシントン州の顧客先で季節契約の外部技術者として勤務しました。",
     ),
-    teams: t("Teams", "团队", "Equipos", "チーム"),
     teamsHeading: t(
       "Engineering Teams & Projects",
       "工程团队与项目",
