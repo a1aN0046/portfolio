@@ -5,14 +5,14 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { copy } from "@/data/portfolio";
 import { useLanguage } from "./language-provider";
 
-type Photo = { src: string; caption: string };
+type Photo = { src: string; caption: string; frameTop?: boolean };
 
 export function PhotoGallery({
   photos,
   variant,
 }: {
-  photos: readonly [Photo, ...Photo[]];
-  variant: "lab" | "hardware" | "team";
+  photos: readonly Photo[];
+  variant: "lab" | "hardware" | "team" | "experience";
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
@@ -21,6 +21,7 @@ export function PhotoGallery({
   const { language } = useLanguage();
   const t = copy(language);
   const multiple = photos.length > 1;
+  if (!current) return null;
 
   function move(direction: number) {
     setIndex((i) => (i + direction + photos.length) % photos.length);
@@ -28,7 +29,7 @@ export function PhotoGallery({
 
   return (
     <>
-      {photos.map(({ src, caption }, i) => (
+      {photos.map(({ src, caption, frameTop }, i) => (
         <button
           key={src}
           type="button"
@@ -39,7 +40,12 @@ export function PhotoGallery({
             dialog.current?.showModal();
           }}
         >
-          <img src={src} loading="lazy" alt={variant === "hardware" ? "" : caption} />
+          <img
+            className={frameTop ? "frame-top" : undefined}
+            src={src}
+            loading="lazy"
+            alt={variant === "hardware" ? "" : caption}
+          />
           {variant === "hardware" && <strong>{caption}</strong>}
           <span>
             <Expand size={16} />
@@ -66,6 +72,7 @@ export function PhotoGallery({
           </button>
         </div>
         <img
+          className={current.frameTop ? "frame-top" : undefined}
           src={current.src}
           alt={current.caption}
           loading="lazy"

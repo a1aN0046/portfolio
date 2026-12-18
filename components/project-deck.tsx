@@ -169,6 +169,7 @@ export function ProjectDeck() {
             <span>STM32</span>
             <span>Embedded C</span>
             <span>Motion Recognition</span>
+            <span>Machine Learning</span>
           </div>
           <PhotoGallery
             variant="hardware"

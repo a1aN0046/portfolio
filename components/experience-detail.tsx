@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "./language-provider";
+import { PhotoGallery } from "./photo-gallery";
 import type { Experience } from "@/data/experiences";
 import { translations } from "@/data/translations";
 import { copy } from "@/data/portfolio";
@@ -35,6 +36,14 @@ export function ExperienceDetail({ experience: job }: { experience: Experience }
           <h2>{text.overview}</h2>
           <p>{t.vendorIntro}</p>
           <p>{job.overview[lang]}</p>
+          {job.photos && job.photos.length > 0 && (
+            <div className="experience-gallery">
+              <PhotoGallery
+                variant="experience"
+                photos={job.photos.map((photo) => ({ ...photo, caption: photo.caption[lang] }))}
+              />
+            </div>
+          )}
         </section>
         <section>
           <h2>{text.responsibilities}</h2>

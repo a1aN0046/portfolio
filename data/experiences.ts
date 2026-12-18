@@ -9,6 +9,7 @@ export interface Experience {
   date: LocalizedText;
   summary: LocalizedText;
   overview: LocalizedText;
+  photos?: { src: string; caption: LocalizedText; frameTop?: boolean }[];
   responsibilities: Record<Language, string[]>;
   tools: Record<Language, string[]>;
   learned: Record<Language, string[]>;
@@ -226,6 +227,36 @@ export const experiences: Experience[] = [
   {
     slug: "openai",
     company: "OpenAI",
+    photos: [
+      {
+        src: "/images/experience/openai/openai-1.jpg",
+        caption: {
+          en: "Interface PCB mounted in a test fixture",
+          zh: "安装在测试夹具上的接口电路板",
+          es: "PCB de interfaz montada en el dispositivo de prueba",
+          ja: "試験治具に取り付けたインターフェース基板"
+        }
+      },
+      {
+        src: "/images/experience/openai/openai-2.jpg",
+        frameTop: true,
+        caption: {
+          en: "Test fixtures arranged on the workbench",
+          zh: "工作台上排列的测试夹具",
+          es: "Dispositivos de prueba en el banco de trabajo",
+          ja: "作業台に並べた試験治具"
+        }
+      },
+      {
+        src: "/images/experience/openai/packed-fixtures.jpg",
+        caption: {
+          en: "Test fixtures packed in a foam-lined box",
+          zh: "装在泡棉衬里包装箱中的测试夹具",
+          es: "Dispositivos de prueba en una caja con protección de espuma",
+          ja: "緩衝材を敷いた箱に収めた試験治具"
+        }
+      }
+    ],
     engagementType: "vendor",
     role: vendorRole,
     location: {
