@@ -3,7 +3,7 @@ import type { Language, LocalizedText } from "./translations";
 export const email = "alantech2026@gmail.com";
 export const github = "https://github.com/a1aN0046";
 export const linkedin = "https://www.linkedin.com/in/alan-liu-189415439/";
-export const repo = github + "/alanliu-website";
+export const repo = github + "/portfolio";
 
 function line(en: string, zh: string, es: string, ja: string): LocalizedText {
   return { en, zh, es, ja };
