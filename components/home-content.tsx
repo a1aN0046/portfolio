@@ -13,7 +13,6 @@ import {
   Monitor,
   CodeXml,
   CircuitBoard,
-  BriefcaseBusiness,
 } from "lucide-react";
 import Link from "next/link";
 import { PhotoGallery } from "./photo-gallery";
@@ -153,10 +152,12 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
               <div className="byline">UCLA I²BL · Samueli School of Engineering</div>
               <p>{t.lab}</p>
               <div className="tags">
-                <span>PCB Rework</span>
+                <span>PCBA</span>
                 <span>Altium Designer</span>
                 <span>UART</span>
                 <span>J-Link</span>
+                <span>SolidWorks</span>
+                <span>Keil µVision</span>
               </div>
               <div className="lab-gallery">
                 <PhotoGallery
@@ -187,9 +188,7 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
         <section id="experience" className="block-section reveal" data-nav>
           <h2>{t.work}</h2>
           <article className="entry">
-            <span className="tile">
-              <BriefcaseBusiness />
-            </span>
+            <img className="tile vendor-mark" src="/brand/domorn.svg" alt="Domorn LLC" width="55" height="55" />
             <div>
               <div className="row">
                 <h3>{clients[0].role[lang]}</h3>

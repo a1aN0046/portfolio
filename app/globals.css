@@ -142,6 +142,7 @@ a.mini:hover { background: var(--wash) }
 .tile { display: grid; place-items: center; background: var(--ice); color: var(--blue); width: 55px; height: 55px; border-radius: 13px }
 .mini .tile { width: 44px; height: 44px; border-radius: 10px }
 .university { background: #2774ae; color: white; font-weight: 750; font-size: 16px; font-style: italic; letter-spacing: -.055em }
+.vendor-mark { object-fit: contain; background: white; border: 1px solid var(--line) }
 .row { justify-content: space-between; gap: 14px; align-items: baseline }
 .byline { color: var(--blue); margin: 5px 0 0; font-size: 15px; font-weight: 520 }
 .entry p { margin: 12px 0; max-width: 78ch }
