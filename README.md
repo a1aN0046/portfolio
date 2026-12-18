@@ -23,7 +23,7 @@ I wanted someone watching the demo to be able to jump straight to the gesture di
 
 | [Home](https://www.alanliu.cc/) | [UCLA research](https://www.alanliu.cc/#research) | [Field work](https://www.alanliu.cc/experience/meta) |
 | :---: | :---: | :---: |
-| ![Mobile homepage in dark mode](docs/screenshots/mobile-home.webp) | ![Chinese research page showing the sensor board and test bench](docs/screenshots/mobile-lab.webp) | ![Mobile overview of a client assignment with photos of the test equipment](docs/screenshots/mobile-work.webp) |
+| ![Mobile homepage in dark mode](docs/screenshots/mobile-home.webp) | ![UCLA research in English with photos of the sensor board and test bench](docs/screenshots/mobile-lab-en.webp) | ![Mobile overview of a client assignment with photos of the test equipment](docs/screenshots/mobile-work.webp) |
 
 At UCLA's Interconnected & Integrated Bioelectronics Lab, I work on electronics for wearable sensing. The research gallery pairs a close-up of the assembled board with wider views of the bench, microscope and debugging equipment.
 
