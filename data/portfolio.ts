@@ -87,11 +87,24 @@ export function copy(lang: Language) {
       "Trabajé a través de Domorn LLC como técnico externo en proyectos estacionales en instalaciones de clientes en California y Washington.",
       "Domorn LLC を通じ、カリフォルニア州とワシントン州の顧客先で季節契約の外部技術者として勤務しました。",
     ),
-    teamsHeading: t(
-      "Engineering Teams & Projects",
-      "工程团队与项目",
-      "Equipos y proyectos de ingeniería",
-      "エンジニアリングチームとプロジェクト",
+    teamsHeading: t("Engineering Teams", "工程团队", "Equipos de ingeniería", "エンジニアリングチーム"),
+    racingPhoto: t(
+      "Bruin Formula Racing · Car 32 on track",
+      "Bruin Formula Racing · 赛道上的 32 号赛车",
+      "Bruin Formula Racing · Coche 32 en pista",
+      "Bruin Formula Racing · 走行中の32号車",
+    ),
+    ftcPhoto: t(
+      "FTC Robotics · Santa Clara QT #1, Qualification Match 2",
+      "FTC 机器人 · Santa Clara QT #1 第 2 场资格赛",
+      "FTC Robotics · Santa Clara QT #1, segunda ronda clasificatoria",
+      "FTC Robotics · Santa Clara QT #1 予選第2試合",
+    ),
+    linkedinProfile: t(
+      "LinkedIn profile",
+      "LinkedIn 个人主页",
+      "Perfil de LinkedIn",
+      "LinkedIn プロフィール",
     ),
     racing: t("Low-Voltage Team Member", "低压组成员", "Equipo de baja tensión", "低電圧チーム"),
     racingBody: t(

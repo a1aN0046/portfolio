@@ -5,20 +5,19 @@ import {
   ArrowUp,
   ArrowUpRight,
   BookOpen,
-  CarFront,
   ChevronDown,
-  Cpu,
   Github,
   Linkedin,
   Mail,
   MapPin,
   Monitor,
-  Bot,
   CodeXml,
   CircuitBoard,
   BriefcaseBusiness,
 } from "lucide-react";
 import Link from "next/link";
+import { useRef } from "react";
+import { Expand, X } from "lucide-react";
 import { useLanguage } from "./language-provider";
 import { translations } from "@/data/translations";
 import { experiences } from "@/data/experiences";
@@ -43,6 +42,37 @@ function Socials() {
         <Mail />
       </a>
     </div>
+  );
+}
+
+function TeamPhoto({ src, caption }: { src: string; caption: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { language } = useLanguage();
+  return (
+    <>
+      <button className="team-photo" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+        <img src={src} alt={caption} loading="lazy" />
+        <span>
+          <Expand size={16} />
+        </span>
+      </button>
+      <dialog
+        ref={dialog}
+        className="team-viewer"
+        aria-label={caption}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="viewer-head">
+          <strong>{caption}</strong>
+          <button onClick={() => dialog.current?.close()} aria-label={copy(language).close}>
+            <X />
+          </button>
+        </div>
+        <img src={src} alt={caption} loading="lazy" />
+      </dialog>
+    </>
   );
 }
 
@@ -118,9 +148,13 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
           <ProjectDeck />
           <div className="mini-grid">
             <a className="mini" href={repo} target="_blank" rel="noreferrer">
-              <span className="tile">
-                <CodeXml />
-              </span>
+              <img
+                className="tile"
+                src="/brand/alan-monogram.jpg"
+                alt="Alan Liu"
+                width="44"
+                height="44"
+              />
               <div>
                 <h3>
                   {projects.portfolioTitle} <ArrowUpRight size={17} />
@@ -180,11 +214,9 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
             <div>
               <div className="row">
                 <h3>{clients[0].role[lang]}</h3>
-                <time>Jun 2024 – {t.now}</time>
+                <span className="seasonal">{t.seasonal}</span>
               </div>
-              <div className="byline">
-                Domorn LLC · {t.seasonal} · {t.vendor}
-              </div>
+              <div className="byline">Domorn LLC · {t.vendor}</div>
               <p>{t.vendorIntro}</p>
               <div className="clients">
                 {clients.map((job) => (
@@ -205,46 +237,44 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
         </section>
         <section id="teams" className="block-section reveal">
           <h2>{t.teamsHeading}</h2>
-          <article className="entry">
-            <span className="tile">
-              <CarFront />
-            </span>
-            <div>
-              <div className="row">
-                <h3>Bruin Formula Racing</h3>
+          <div className="team-grid">
+            <article>
+              <div className="team-heading">
+                <img
+                  className="team-mark"
+                  src="/teams/bruin-formula.png"
+                  alt=""
+                  width="58"
+                  height="58"
+                />
+                <div>
+                  <h3>Bruin Formula Racing</h3>
+                  <div className="byline">{t.racing} · UCLA</div>
+                </div>
                 <time>Fall 2026 – {t.now}</time>
               </div>
-              <div className="byline">{t.racing} · UCLA</div>
               <p>{t.racingBody}</p>
-            </div>
-          </article>
-          <article className="entry">
-            <span className="tile">
-              <Bot />
-            </span>
-            <div>
-              <div className="row">
-                <h3>FTC Robotics</h3>
+              <TeamPhoto src="/teams/bruin-32.webp" caption={t.racingPhoto} />
+            </article>
+            <article>
+              <div className="team-heading">
+                <img
+                  className="team-mark"
+                  src="/teams/ftc.png"
+                  alt="FIRST Tech Challenge"
+                  width="58"
+                  height="58"
+                />
+                <div>
+                  <h3>FTC Robotics</h3>
+                  <div className="byline">{t.robot}</div>
+                </div>
                 <time>2024 – 2026</time>
               </div>
-              <div className="byline">{t.robot}</div>
               <p>{t.robotBody}</p>
-            </div>
-          </article>
-          <a className="entry" href="#projects">
-            <span className="tile">
-              <Cpu />
-            </span>
-            <div>
-              <div className="row">
-                <h3>
-                  Elemental Quest: The Six Trials <ArrowUpRight size={18} />
-                </h3>
-                <time>Fall 2026</time>
-              </div>
-              <div className="byline">Embedded Motion Recognition · UCLA ENGR 1IT</div>
-            </div>
-          </a>
+              <TeamPhoto src="/teams/ftc-santa-clara.png" caption={t.ftcPhoto} />
+            </article>
+          </div>
         </section>
         <div className="block-section background reveal">
           <section id="education" data-nav>
@@ -277,12 +307,22 @@ export function HomeContent({ showVisits }: { showVisits: boolean }) {
       <footer id="contact" data-nav>
         <div className="wrap">
           <h2>{t.contact}</h2>
-          <div className="row">
-            <a className="address" href={"mailto:" + email}>
+          <div className="contact-links">
+            <a href={"mailto:" + email}>
+              <Mail size={20} />
               {email}
-              <ArrowUpRight />
+              <ArrowUpRight size={17} />
             </a>
-            <Socials />
+            <a href={linkedin} target="_blank" rel="noreferrer">
+              <Linkedin size={20} />
+              {t.linkedinProfile}
+              <ArrowUpRight size={17} />
+            </a>
+            <a href={github} target="_blank" rel="noreferrer">
+              <Github size={20} />
+              GitHub
+              <ArrowUpRight size={17} />
+            </a>
           </div>
           <div className="copyright">
             © 2026 Alan Liu {showVisits && <VisitCounter label={visits} locale={lang} />}
