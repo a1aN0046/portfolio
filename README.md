@@ -56,13 +56,13 @@ pnpm dev
 Open [localhost:3000](http://localhost:3000). To preview a production build, run `pnpm build` followed by `pnpm start`.
 
 <details>
-<summary><strong>Optional setup for the visit counter and résumé</strong></summary>
+<summary><strong>Visit counter setup and résumé updates</strong></summary>
 
 The site runs without credentials. To enable the counter, create an Upstash Redis database, copy [.env.example](.env.example) to `.env.local`, and fill in `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. For production, set the same variables in Vercel and redeploy.
 
 The [counter](components/visit-counter.tsx) uses session storage to avoid incrementing again on a normal reload. The [API route](app/api/visits/route.ts) keeps the token on the server. If Redis is unavailable, the site hides the count.
 
-The résumé button opens an email request when no PDF is present. For a local preview, place a copy at `public/resume.pdf` before building. That path is excluded from Git.
+The résumé button opens [the PDF](https://www.alanliu.cc/resume.pdf) in a new tab. To update it, replace `public/resume.pdf` with a copy suitable for public distribution and commit the change.
 
 </details>
 

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LanguageProvider } from "@/components/language-provider";
-import { existsSync } from "node:fs";
 import { Header } from "@/components/header";
 import "@fontsource-variable/inter";
 import "@fontsource/ibm-plex-mono/latin-500.css";
@@ -37,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <LanguageProvider>
-          <Header hasResume={existsSync("public/resume.pdf")} />
+          <Header />
           {children}
         </LanguageProvider>
       </body>

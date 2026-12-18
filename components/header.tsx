@@ -8,10 +8,10 @@ import { LanguageSwitcher } from "./language-switcher";
 import { ThemeSwitcher } from "./theme-switcher";
 import { useLanguage } from "./language-provider";
 import { translations } from "@/data/translations";
-import { copy, email } from "@/data/portfolio";
+import { copy } from "@/data/portfolio";
 import { usePathname } from "next/navigation";
 
-export function Header({ hasResume }: { hasResume: boolean }) {
+export function Header() {
   const { language } = useLanguage();
   const [open, setOpen] = useState(false);
   const path = usePathname();
@@ -82,8 +82,8 @@ export function Header({ hasResume }: { hasResume: boolean }) {
           <a
             className="btn resume"
             id="resume"
-            href={hasResume ? "/resume.pdf" : "mailto:" + email + "?subject=Resume%20request"}
-            target={hasResume ? "_blank" : undefined}
+            href="/resume.pdf"
+            target="_blank"
             rel="noreferrer"
           >
             {nav.resume} <ArrowUpRight size={16} />

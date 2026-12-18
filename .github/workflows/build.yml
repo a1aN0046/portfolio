@@ -28,6 +28,8 @@ jobs:
       - name: Check the homepage and project links
         run: |
           grep -Fq 'https://github.com/a1aN0046/portfolio' .next/server/app/index.html
+          grep -Fq 'href="/resume.pdf"' .next/server/app/index.html
+          test "$(head -c 5 public/resume.pdf)" = '%PDF-'
           for page in apple franklinwh juul-labs meta openai; do
             test -s ".next/server/app/experience/$page.html"
           done
