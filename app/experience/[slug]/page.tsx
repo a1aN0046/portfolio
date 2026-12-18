@@ -23,7 +23,7 @@ export function generateMetadata({ params }: ExperiencePageProps): Metadata {
   }
 
   return {
-    title: `${experience.company} | Alan Liu`,
+    title: `${experience.company} · Seasonal Vendor Project | Alan Liu`,
     description: experience.summary.en
   };
 }

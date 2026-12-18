@@ -1,21 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export function BrandLink() {
   return (
-    <Link
-      href="/"
-      className="inline-flex shrink-0 items-center gap-3 text-lg font-semibold transition hover:text-blue-700 dark:hover:text-blue-300"
-    >
-      <Image
-        src="/brand/alan-logo.jpg"
-        alt="Alan Liu logo"
-        width={36}
-        height={36}
-        sizes="(max-width: 639px) 32px, 36px"
-        priority
-        className="h-8 w-8 rounded-full border border-slate-300 object-cover dark:border-slate-700 sm:h-9 sm:w-9"
-      />
+    <Link href="/#about" className="brand" aria-label="Alan Liu">
+      <svg width="42" height="32" viewBox="0 0 44 32" aria-hidden="true" fill="currentColor">
+        <path d="M0 29 15 3h6l5 26h-6l-1-6h-8l3-5h4l-1.5-8L6.5 29Z" />
+        <path fill="var(--blue)" d="M25 3h6l4 20h9l-3.5 6h-10Z" />
+      </svg>
       <span>Alan Liu</span>
     </Link>
   );

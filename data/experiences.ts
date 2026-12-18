@@ -14,17 +14,19 @@ export interface Experience {
   learned: Record<Language, string[]>;
 }
 
+const vendorRole: LocalizedText = {
+  en: "Vendor Engineering Technician",
+  zh: "外包工程技术员",
+  es: "Técnico de ingeniería externo",
+  ja: "外部委託のエンジニアリング技術者"
+};
+
 export const experiences: Experience[] = [
   {
     slug: "juul-labs",
     company: "JUUL Labs, Inc.",
     engagementType: "vendor",
-    role: {
-      en: "Manufacturing Intern",
-      zh: "制造实习生",
-      es: "Practicante de Manufactura",
-      ja: "製造インターン"
-    },
+    role: vendorRole,
     location: {
       en: "Mountain View, CA",
       zh: "Mountain View, CA",
@@ -39,7 +41,7 @@ export const experiences: Experience[] = [
       ja: "製品の組み立て、検査、試験、日々の生産支援を担当しました。"
     },
     overview: {
-      en: "Supported manufacturing operations for vaporizer mouthpiece assemblies in a production environment. Assisted with assembly, inspection, testing, and daily production support while following quality and safety standards.",
+      en: "I assembled vaporizer mouthpiece components, inspected completed assemblies and ran functional checks on the production line.",
       zh: "在生产环境中支持雾化器吸嘴组件的制造工作，按照质量与安全标准协助完成组装、检验、测试和日常生产支持。",
       es: "Apoyó las operaciones de manufactura de conjuntos de boquillas para vaporizadores. Colaboró en ensamble, inspección, pruebas y soporte diario siguiendo normas de calidad y seguridad.",
       ja: "生産現場でベポライザーのマウスピース部品の製造を支援しました。品質・安全基準に従い、組み立て、検査、試験、日々の生産支援を担当しました。"
@@ -95,12 +97,7 @@ export const experiences: Experience[] = [
     slug: "meta",
     company: "Meta",
     engagementType: "vendor",
-    role: {
-      en: "Electrical Engineer Assistant Intern",
-      zh: "电气工程助理实习生",
-      es: "Practicante Asistente de Ingeniería Eléctrica",
-      ja: "電気エンジニア・アシスタントインターン"
-    },
+    role: vendorRole,
     location: {
       en: "Seattle, WA",
       zh: "Seattle, WA",
@@ -109,13 +106,13 @@ export const experiences: Experience[] = [
     },
     date: { en: "Summer 2024–2026", zh: "Summer 2024–2026", es: "Summer 2024–2026", ja: "Summer 2024–2026" },
     summary: {
-      en: "Assisted with robotic testing systems, sensor calibration, hardware validation, and automated test fixtures.",
+      en: "Helped calibrate RGB, pressure, Hall-effect and force sensors on robotic test systems.",
       zh: "协助机器人测试系统、传感器校准、硬件验证和自动化测试夹具相关工作。",
       es: "Colaboró con sistemas de pruebas robóticas, calibración de sensores, validación de hardware y dispositivos automatizados.",
       ja: "ロボット試験システム、センサー校正、ハードウェア検証、自動試験治具を支援しました。"
     },
     overview: {
-      en: "Assisted with setup, calibration, and operation of robotic testing systems. Supported hardware validation tasks involving sensors, pneumatic components, probes, and automated test fixtures.",
+      en: "I helped calibrate RGB, pressure, Hall-effect and force sensors on robotic test systems. I also checked pneumatic components and probes on automated test fixtures.",
       zh: "协助机器人测试系统的搭建、校准与运行，并支持涉及传感器、气动元件、探针和自动化测试夹具的硬件验证。",
       es: "Ayudó en la instalación, calibración y operación de sistemas de pruebas robóticas. Apoyó la validación de hardware con sensores, componentes neumáticos, sondas y dispositivos automatizados.",
       ja: "ロボット試験システムのセットアップ、校正、運用を支援しました。センサー、空圧部品、プローブ、自動試験治具を用いたハードウェア検証に携わりました。"
@@ -149,12 +146,7 @@ export const experiences: Experience[] = [
     slug: "franklinwh",
     company: "FranklinWH Energy Storage Inc.",
     engagementType: "vendor",
-    role: {
-      en: "Electrical Engineer Assistant Intern",
-      zh: "电气工程助理实习生",
-      es: "Practicante Asistente de Ingeniería Eléctrica",
-      ja: "電気エンジニア・アシスタントインターン"
-    },
+    role: vendorRole,
     location: {
       en: "San Jose, CA",
       zh: "San Jose, CA",
@@ -163,13 +155,13 @@ export const experiences: Experience[] = [
     },
     date: { en: "Summer 2024/2025", zh: "Summer 2024/2025", es: "Summer 2024/2025", ja: "Summer 2024/2025" },
     summary: {
-      en: "Supported battery-system manufacturing, assembly operations, and practical mechanical troubleshooting.",
+      en: "Assembled battery systems and helped troubleshoot electrical and mechanical issues on site.",
       zh: "支持电池系统制造、装配作业和现场机械故障排查。",
       es: "Apoyó la manufactura de sistemas de baterías, operaciones de ensamble y diagnóstico mecánico.",
       ja: "バッテリーシステムの製造、組み立て作業、実践的な機械トラブル対応を支援しました。"
     },
     overview: {
-      en: "Supported battery system manufacturing, assembly operations, and troubleshooting. Assisted with identifying mechanical and production issues in energy storage equipment.",
+      en: "I helped assemble battery systems and troubleshoot electrical and mechanical issues on site.",
       zh: "支持电池系统制造、装配和故障排查，并协助识别储能设备中的机械与生产问题。",
       es: "Apoyó la manufactura, el ensamble y el diagnóstico de sistemas de baterías. Ayudó a identificar problemas mecánicos y de producción en equipos de almacenamiento de energía.",
       ja: "バッテリーシステムの製造、組み立て、トラブルシューティングを支援し、蓄電設備の機械・生産上の問題特定に携わりました。"
@@ -197,22 +189,17 @@ export const experiences: Experience[] = [
     slug: "apple",
     company: "Apple",
     engagementType: "vendor",
-    role: {
-      en: "Robotics Deployment / Field Engineering Assistant",
-      zh: "机器人部署 / 现场工程助理",
-      es: "Asistente de Implementación Robótica / Ingeniería de Campo",
-      ja: "ロボティクス導入 / フィールドエンジニアリング・アシスタント"
-    },
+    role: vendorRole,
     location: { en: "Mountain View, CA", zh: "Mountain View, CA", es: "Mountain View, CA", ja: "Mountain View, CA" },
     date: { en: "Summer 2026", zh: "Summer 2026", es: "Summer 2026", ja: "Summer 2026" },
     summary: {
-      en: "Supported on-site deployment and validation of robotic charging stations and automated product testing fixtures, including station setup, interface installation, cable routing, and functional testing.",
+      en: "Installed and tested robotic charging stations, checking alignment, power, network, HDMI and USB-C connections.",
       zh: "支持机器人充电站和自动化产品测试夹具的现场部署与验证，包括站点设置、接口安装、布线和功能测试。",
       es: "Apoyó la implementación y validación en sitio de estaciones de carga robóticas y dispositivos automatizados de prueba, incluida la instalación, interfaces, cableado y pruebas funcionales.",
       ja: "ロボット充電ステーションと自動製品試験治具の現地導入・検証を支援し、設置、インターフェース取付、配線、機能試験を担当しました。"
     },
     overview: {
-      en: "Assisted with on-site deployment, adjustment, and validation of robotic charging stations and automated product testing fixtures. Supported station setup, physical alignment, interface installation, cable routing, connectivity verification, and functional testing with approved hardware and software.",
+      en: "I helped install and test robotic charging stations and automated product test fixtures. I checked station alignment, cable routing, power and network connections, and the HDMI and USB-C interfaces.",
       zh: "协助机器人充电站和自动化产品测试夹具的现场部署、调整与验证，支持站点设置、物理对准、接口安装、布线、连接检查和经批准的软硬件功能测试。",
       es: "Ayudó con la implementación, ajuste y validación en sitio de estaciones de carga robóticas y dispositivos automatizados. Apoyó la instalación, alineación física, interfaces, cableado, conectividad y pruebas funcionales con hardware y software aprobados.",
       ja: "ロボット充電ステーションと自動製品試験治具の現地導入、調整、検証を支援しました。設置、物理的な位置合わせ、インターフェース取付、配線、接続確認、承認済みハードウェアとソフトウェアによる機能試験を担当しました。"
@@ -240,12 +227,7 @@ export const experiences: Experience[] = [
     slug: "openai",
     company: "OpenAI",
     engagementType: "vendor",
-    role: {
-      en: "Hardware Test Fixture / PCB Rework Technician",
-      zh: "硬件测试夹具 / PCB 返修技术员",
-      es: "Técnico de dispositivos de prueba de hardware / retrabajo de PCB",
-      ja: "ハードウェア試験治具 / PCB リワーク技術者"
-    },
+    role: vendorRole,
     location: {
       en: "San Francisco Bay Area, CA",
       zh: "San Francisco Bay Area, CA",
@@ -259,20 +241,20 @@ export const experiences: Experience[] = [
       ja: "Summer 2026"
     },
     summary: {
-      en: "Supported PCB replacement and maintenance work for reusable hardware test fixtures used in structured engineering validation and production-style testing workflows.",
+      en: "Replaced interface PCBs in reusable test fixtures and worked with client and Siemens engineers to isolate faults in PLC controls and test software.",
       zh: "为用于规范化工程验证和生产式测试流程的可重复使用硬件测试夹具提供 PCB 更换与维护支持。",
       es: "Apoyó el reemplazo y mantenimiento de PCB en dispositivos reutilizables empleados en validación de ingeniería y flujos de pruebas de producción.",
       ja: "体系的なエンジニアリング検証と生産形式の試験工程で使用する再利用可能なハードウェア試験治具について、PCB 交換と保守を支援しました。"
     },
     overview: {
-      en: "Supported hardware test fixture maintenance by replacing interface PCB boards in reusable docking and validation fixtures. Assisted with restoring fixture readiness, verifying correct board installation, and supporting hardware validation workflows.",
+      en: "I replaced interface PCBs in reusable test fixtures and checked that the connectors and mechanical parts lined up after reassembly. I also worked with OpenAI and Siemens engineers to isolate faults in the PLC controls and test software.",
       zh: "通过更换可重复使用的对接与验证夹具中的接口 PCB，支持硬件测试夹具维护。协助恢复夹具可用状态、确认电路板安装正确，并支持硬件验证流程。",
       es: "Apoyó el mantenimiento de dispositivos de prueba mediante el reemplazo de PCB de interfaz en dispositivos reutilizables de acoplamiento y validación. Ayudó a restablecer su disponibilidad, verificar la instalación correcta y respaldar flujos de validación de hardware.",
       ja: "再利用可能なドッキング・検証治具のインターフェース PCB を交換し、ハードウェア試験治具の保守を支援しました。治具の使用準備、基板の正しい取付確認、ハードウェア検証工程を支援しました。"
     },
     responsibilities: {
       en: [
-        "Replaced interface PCB boards in multiple reusable docking and hardware test fixtures.",
+        "Replaced interface PCBs in multiple reusable docking and hardware test fixtures.",
         "Disassembled and reassembled fixture components while maintaining mechanical alignment and connector integrity.",
         "Inspected PCB seating, connectors, fasteners, contact areas, and fixture condition.",
         "Followed ESD-safe hardware handling and controlled assembly procedures.",
